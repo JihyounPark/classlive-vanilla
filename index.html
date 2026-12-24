@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f9" />
+    <meta name="description" content="수업 중 퀴즈에 답하고 결과를 바로 함께 보는 웹앱" />
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="클래스라이브" />
+    <title>클래스라이브</title>
+
+    <link rel="stylesheet" href="./fonts/pretendard.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/parts.css" />
+    <link rel="stylesheet" href="./css/student.css" />
+    <link rel="stylesheet" href="./css/host.css" />
+    <link rel="stylesheet" href="./css/panel.css" />
+    <link rel="stylesheet" href="./css/stage.css" />
+
+    <!-- Firebase는 구글이 나눠 주는 주소에서 바로 받는다. 버전을 올릴 때는 세 줄을 함께 바꾼다. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "firebase/app": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js",
+          "firebase/auth": "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js",
+          "firebase/firestore": "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"
+        }
+      }
+    </script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>이 사이트를 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  </body>
+</html>

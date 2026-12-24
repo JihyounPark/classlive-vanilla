@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function room(roomId) {
+      return get(/databases/$(database)/documents/rooms/$(roomId)).data;
+    }
+    // 방을 만든 교사인지 확인
+    function isOwner(roomId) {
+      return signedIn() && room(roomId).ownerUid == request.auth.uid;
+    }
+    // 글자는 1~40자, 숫자는 0~10만 허용
+    function validValue(v) {
+      return (v is string && v.size() >= 1 && v.size() <= 40)
+          || (v is int && v >= 0 && v <= 10);
+    }
+
+    match /rooms/{roomId} {
+      // 방 번호를 아는 사람만 한 방씩 읽는다 (전체 목록은 볼 수 없음)
+      allow get: if true;
+      allow create: if signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      match /questions/{questionId} {
+        allow read, write: if isOwner(roomId);
+
+        // 학생은 계정이 없다. 휴대폰마다 만든 긴 임의 번호를 아는 사람만 그 답을 읽고 고친다.
+        match /answers/{studentId} {
+          allow get: if true;
+          allow list, delete: if isOwner(roomId);
+          allow create, update: if studentId.matches('^[0-9a-f-]{36}$')
+            && room(roomId).live.open == true
+            && room(roomId).live.questionId == questionId
+            && request.resource.data.keys().hasOnly(['value', 'at'])
+            && validValue(request.resource.data.value)
+            && request.resource.data.at == request.time;
+        }
+      }
+    }
+  }
+}
