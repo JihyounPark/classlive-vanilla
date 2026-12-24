@@ -1,0 +1,183 @@
+/* 학생 휴대폰 화면. js/student와 짝이다. */
+
+/* 방 번호 입력 */
+.join {
+  display: flex;
+  flex-direction: column;
+  max-width: 28rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+.join-form { margin: auto 0; padding: 2.5rem 0; }
+.join-code {
+  width: 100%;
+  height: 6rem;
+  margin-top: 1.5rem;
+  padding-left: 0.15em;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.join-code::placeholder { color: var(--line); }
+.join-code:focus { border-color: var(--accent); outline: none; }
+.join-footer { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.join-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin: 0.25rem 1.5rem 0 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 기다리는 동안 움직이는 점 */
+.waiting-dots { display: flex; order: -1; gap: 0.625rem; margin-bottom: 0.5rem; }
+.waiting-dots span {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: waiting 1.8s ease-in-out infinite;
+}
+.waiting-dots span:nth-child(2) { animation-delay: 0.25s; }
+.waiting-dots span:nth-child(3) { animation-delay: 0.5s; }
+@keyframes waiting {
+  0%,
+  60%,
+  100% { opacity: 0.25; }
+  30% { opacity: 1; }
+}
+
+/* 문제와 답. 휴대폰을 세우면 위아래로, 눕히거나 넓은 화면이면 양옆으로 놓는다. */
+.answer { display: flex; flex-direction: column; max-width: 28rem; min-height: 100dvh; margin: 0 auto; }
+.answer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  padding: 1rem 1.25rem 0;
+}
+.answer-room { width: 100%; min-width: 0; }
+.answer-body { display: flex; flex: 1; flex-direction: column; }
+.answer-question { padding: 1rem 1.25rem 0; }
+.answer-question h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.375; }
+.answer-time { margin-bottom: 1rem; }
+.answer-time p { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.answer-time .time-text { font-size: 1.875rem; line-height: 1.2; }
+.answer-time .time-bar { margin-top: 0.25rem; }
+.answer-again {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.375;
+}
+.answer-side { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.answer-input { flex: 1; padding: 0 1.25rem 2rem; }
+.answer-send {
+  position: sticky;
+  bottom: 0;
+  padding: 1rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* 객관식 */
+.choices { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.choice.closed { color: var(--ink-soft); }
+.choice-number {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  background: var(--track);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.choice[aria-checked='true'] { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
+.choice[aria-checked='true'] .choice-number { background: var(--accent); color: #fff; }
+.choice-first { margin-left: 0.5rem; color: var(--ink-soft); font-size: 1rem; white-space: nowrap; }
+
+/* 척도 */
+.answer-scale,
+.answer-short { margin-top: 1.25rem; }
+.scores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.score {
+  height: 4rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.333;
+}
+.score[aria-checked='true'] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.score-first { display: block; font-size: 0.75rem; font-weight: 600; line-height: 1; }
+.scale-ends { display: flex; justify-content: space-between; gap: 1rem; }
+.scale-ends span:last-child { text-align: right; }
+
+/* 주관식 */
+.answer-short .field { height: 4rem; border-radius: 1rem; }
+.answer-short .field:disabled { color: var(--ink-soft); }
+
+@media (min-width: 700px) {
+  .answer { max-width: none; }
+  .answer-head { padding: 0.75rem 2rem; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .answer-head .lang-switch { order: 3; }
+  .answer-room { width: auto; margin-left: auto; }
+  .answer-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    column-gap: 3rem;
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .answer-question { position: sticky; top: 0; align-self: start; padding: 1.5rem 0; }
+  .answer-time p { justify-content: flex-start; }
+  .answer-time .time-text { font-size: 3rem; line-height: 1; }
+  .answer-side { display: block; padding: 1.5rem 0; }
+  .answer-input { padding: 0 0 1rem; }
+  .answer-send { padding-bottom: 1rem; border: 1px solid var(--line); border-radius: 1rem; }
+  .choices,
+  .answer-scale,
+  .answer-short { margin-top: 0; }
+}
+@media (min-width: 700px) and (min-height: 500px) {
+  .answer-question { align-self: center; }
+  .answer-send { bottom: 1rem; }
+}
+@media (min-width: 1024px) {
+  .answer-question h1 { font-size: 2.25rem; }
+}

@@ -1,0 +1,197 @@
+/* 색, 글자 크기, 여백처럼 모든 화면이 함께 쓰는 것. 색은 여기 한 곳에서 바꾼다. */
+
+:root {
+  --page: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --ink-soft: #55607a;
+  --line: #d9dfe8;
+  --track: #e8edf4;
+  --accent: #2370cd;
+  --accent-deep: #1757ac;
+  --accent-wash: #e9f2fd;
+  --bar: #257de0;
+  /* 다시 투표했을 때 처음 결과 */
+  --bar-first: #8ea0b8;
+  --open: #007a3d;
+  --open-wash: #e3f4ea;
+  --danger: #b3261e;
+  --danger-wash: #f7e9e8;
+}
+
+/* 브라우저마다 다른 기본 모양을 지운다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--line);
+}
+
+html {
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+ol,
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+button,
+input,
+select,
+textarea {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+textarea {
+  resize: none;
+}
+img,
+svg,
+iframe {
+  display: block;
+}
+fieldset {
+  min-width: 0;
+}
+dialog {
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 교실에 띄우는 화면에서만 글자와 간격이 화면 폭에 맞춰 함께 커진다. 준비 화면은 넓은 만큼 더 담는다. */
+@media (min-width: 1280px) {
+  html[data-stage] {
+    font-size: clamp(16px, 1.25vw, 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 글자 */
+.text-sm { font-size: 0.875rem; line-height: 1.43; }
+.text-base { font-size: 1rem; line-height: 1.5; }
+.text-lg { font-size: 1.125rem; line-height: 1.556; }
+.text-xl { font-size: 1.25rem; line-height: 1.4; }
+.text-2xl { font-size: 1.5rem; line-height: 1.333; }
+.text-3xl { font-size: 1.875rem; line-height: 1.2; }
+.snug { line-height: 1.375; }
+.semi { font-weight: 600; }
+.strong,
+strong { font-weight: 700; }
+.ink { color: var(--ink); }
+.soft { color: var(--ink-soft); }
+.good { color: var(--open); }
+.bad { color: var(--danger); }
+.blue { color: var(--accent-deep); }
+/* 숫자가 바뀌어도 글자가 흔들리지 않게 폭을 맞춘다. */
+.nums { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.balance { text-wrap: balance; }
+.two-lines,
+.three-lines {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.three-lines { -webkit-line-clamp: 3; }
+
+/* 여백 */
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-5 { margin-bottom: 1.25rem; }
+
+/* 배치 */
+.block { display: block; }
+.full { width: 100%; }
+.grow { flex: 1; min-width: 0; }
+.push-right { margin-left: auto; }
+.middle { margin: auto; }
+/* 옆으로 놓고, 자리가 모자라면 다음 줄로 넘긴다. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.row.between { justify-content: space-between; }
+.row.tight { gap: 0.5rem; }
+.row.nowrap { flex-wrap: nowrap; white-space: normal; }
+.row.nowrap > .button { flex-shrink: 0; }
+/* 위아래로 놓는다. */
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.stack.loose { gap: 1.25rem; }
+.stack.list { gap: 0.75rem; }
+
+/* 화면에는 보이지 않지만 읽어 주는 글 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 1024px부터 PC 화면으로 본다. */
+@media (min-width: 1024px) {
+  .narrow-only { display: none !important; }
+}
+@media not all and (min-width: 1024px) {
+  .wide-only { display: none !important; }
+}

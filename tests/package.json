@@ -1,0 +1,20 @@
+{
+  "name": "classlive-vanilla-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --dir unit --environment jsdom",
+    "rules": "vitest run --dir rules --testTimeout 40000",
+    "serve": "node serve.mjs",
+    "emulators": "npx -y firebase-tools@13.35.1 --config ../firebase.json emulators:exec --project demo-classlive --only auth,firestore",
+    "e2e": "npm run emulators -- \"npm run rules && playwright test\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "1.63.0",
+    "firebase": "13.5.1",
+    "jsdom": "^31.3.0",
+    "jsqr": "^1.4.0",
+    "vitest": "^5.1.2"
+  }
+}

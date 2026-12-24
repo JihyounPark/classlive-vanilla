@@ -1,0 +1,149 @@
+/* 방을 연 뒤의 교수 제어판. js/host/panel.js, entry-card.js, screen-card.js와 짝이다. */
+
+/* PC: 세 칸을 한 화면에 */
+.panel-wide { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+.panel-wide > header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.375rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.panel-wide > header .row { flex-shrink: 0; }
+.panel-name { display: flex; align-items: center; gap: 1.25rem; min-width: 0; }
+.panel-name h1 { min-width: 0; overflow: hidden; font-size: 1.25rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.panel-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel-columns {
+  display: grid;
+  flex: 1;
+  grid-template-columns: clamp(17rem, 24vw, 21.5rem) clamp(18rem, 26vw, 23.25rem) minmax(0, 1fr);
+  gap: 0.875rem;
+  min-height: 0;
+  padding: 0.875rem;
+}
+.panel-left { display: flex; flex-direction: column; gap: 0.875rem; min-height: 0; overflow-y: auto; }
+.panel-run,
+.panel-results { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.panel-run { gap: 0.75rem; }
+.panel-results { gap: 0.5rem; }
+.panel-list { padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.panel-time { font-size: 3.75rem; line-height: 1; }
+.answered { color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+.answered strong { color: var(--ink); font-size: 1.875rem; line-height: 1.2; }
+
+/* 진행 버튼 */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.pair .button,
+.stack > .button.compact { padding: 0 0.25rem; line-height: 1.25; }
+.actions-open { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.actions-open .pair { flex: 1 1 15rem; }
+.actions-open .main { flex: 1 1 11rem; padding: 0 0.5rem; }
+.countdown { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 0.75rem; }
+.quick-settings { display: grid; gap: 0.375rem; color: var(--ink-soft); font-weight: 600; }
+
+/* 문제 순서 */
+.order-list .row .row { gap: 1rem; }
+.order-list ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; }
+.order-row { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.5rem; border-radius: 0.5rem; }
+.order-row .number { min-width: 1.75rem; height: 1.75rem; border-radius: 0.375rem; }
+.order-text { flex: 1; min-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.order-note { flex-shrink: 0; color: var(--ink-soft); font-weight: 600; }
+.order-row.now { background: var(--accent-wash); }
+.order-row.now .number { background: var(--accent); color: #fff; }
+.order-row.now .order-note { color: var(--accent-deep); }
+
+/* 결과가 나오기 전 자리 */
+.panel-waiting { display: grid; gap: 1.5rem; width: 100%; max-width: 42rem; margin: auto; padding: 1.5rem 0; text-align: center; }
+.panel-waiting > div { display: grid; gap: 1.25rem; opacity: 0.6; }
+.panel-waiting div p { display: flex; align-items: center; gap: 1rem; }
+.panel-waiting div span { flex: 1; height: 1.25rem; background: var(--track); }
+.panel-waiting div span:first-child { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; }
+
+/* 학생 입장 */
+.entry-card { flex-shrink: 0; }
+.entry-how { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+.entry-how > div { display: grid; justify-items: center; gap: 0.375rem; min-width: 0; }
+.entry-how .join-qr { flex-shrink: 0; width: min(16rem, 60vw); }
+.entry-address { color: var(--accent-deep); font-size: 1.125rem; font-weight: 600; line-height: 1.25; word-break: break-all; }
+.entry-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+.entry-buttons .button { min-height: 3rem; padding: 0 0.25rem; font-size: 1rem; }
+
+/* 강의실 화면 */
+.screen-card { display: flex; flex: 1; flex-direction: column; gap: 0.625rem; border: 2px solid var(--accent); }
+.screen-card .button.compact { padding: 0 0.5rem; }
+.screen-small { width: 100%; margin: 0 auto; padding: 0.25rem; }
+.classroom-preview { position: relative; width: 100%; border-radius: 0.75rem; background: var(--page); box-shadow: 0 0 0 4px var(--ink); aspect-ratio: 16 / 9; overflow: hidden; }
+.classroom-preview iframe { position: absolute; top: 0; left: 0; max-width: none; pointer-events: none; transform-origin: top left; }
+.check { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; cursor: pointer; font-weight: 600; }
+.large-view { width: 100%; max-width: none; height: 100dvh; max-height: none; background: var(--page); overflow-y: auto; }
+.large-head {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0 1.25rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.large-head button { flex-shrink: 0; min-height: 3rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 1024px) {
+  .entry-card,
+  .screen-card { padding: 1rem; }
+  .entry-how { flex-direction: row; gap: 0.75rem; }
+  .entry-how > div { justify-items: start; }
+  .entry-how .join-qr { width: 7rem; }
+  .entry-address { font-size: 0.875rem; }
+}
+
+/* 노트북처럼 세로가 짧은 PC 화면. 제어판이 스크롤 없이 들어가게 줄인다. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .panel-run,
+  .entry-card,
+  .screen-card { padding-block: 0.75rem; }
+  .panel-run .compact { font-size: 1rem; }
+  .order-row { min-height: 2.5rem; }
+  .entry-how .join-qr { width: 6rem; }
+  .entry-buttons { margin-top: 0.5rem; }
+  .entry-buttons .button,
+  .screen-card .button { min-height: 2.75rem; }
+  .screen-card { gap: 0.375rem; }
+  .screen-small { max-width: 12rem; }
+  .check { min-height: 2.25rem; }
+}
+
+/* 휴대폰: 아래 탭으로 나눈다. */
+.panel-phone { display: flex; flex-direction: column; min-height: 100dvh; }
+.panel-phone > header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.phone-body { display: flex; flex: 1; flex-direction: column; padding: 0.75rem 1rem; }
+.phone-run { display: flex; flex: 1; flex-direction: column; gap: 0.5rem; }
+.phone-run > .chip { align-self: flex-start; }
+.panel-phone > footer { border-top: 1px solid var(--line); background: var(--surface); }
+.phone-actions { display: grid; gap: 0.25rem; padding: 0.5rem 1rem; }
+.phone-actions .main { min-height: 3rem; }
+.phone-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); }
+.phone-tabs button { min-height: 3rem; border-top: 4px solid transparent; color: var(--ink-soft); font-weight: 700; }
+.phone-tabs button[aria-selected='true'] { border-color: var(--accent); color: var(--accent-deep); }
+/* 아래에 붙인 버튼이 내용을 다 가리지 않을 만큼 세로로 긴 화면에서만 붙인다. */
+@media (min-height: 500px) {
+  .panel-phone > footer { position: sticky; bottom: 0; }
+}
